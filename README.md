@@ -112,14 +112,21 @@ streamlit run app.py
 
 ## 📸 Application Preview
 
-> Add screenshots of your application here.
+## 📸 Application Preview
 
-Example:
+### 🏠 Home Page
 
-```
-assets/Home.png
-assets/Response.png
-```
+<p align="center">
+  <img src="assets/Home.png" alt="Home Page" width="900"/>
+</p>
+
+---
+
+### 💬 AI Response
+
+<p align="center">
+  <img src="assets/Response.png" alt="AI Response" width="900"/>
+</p>
 
 ---
 
