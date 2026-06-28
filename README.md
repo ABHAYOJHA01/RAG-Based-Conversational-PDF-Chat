@@ -117,8 +117,8 @@ streamlit run app.py
 Example:
 
 ```
-assets/homepage.png
-assets/chat.png
+assets/Home.png
+assets/Response.png
 ```
 
 ---
