@@ -21,10 +21,15 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_groq import ChatGroq
 
 # Load environment variables
-# load_dotenv()
 HF_TOKEN = st.secrets.get("HF_TOKEN")
+
+# st.write("HF_TOKEN =", HF_TOKEN)
+
+if HF_TOKEN is None:
+    st.error("HF_TOKEN not found in secrets.toml")
+    st.stop()
+
 os.environ["HUGGINGFACEHUB_API_TOKEN"] = HF_TOKEN
-# os.environ['HF_TOKEN'] = os.getenv("HF_TOKEN")
 
 # Load embedding model
 embeddings = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
