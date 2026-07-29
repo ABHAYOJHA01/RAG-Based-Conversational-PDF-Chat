@@ -6,6 +6,14 @@ This project uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant 
 
 ---
 
+# 🌐 Live Demo
+
+Try the deployed application:
+
+https://rag-based-conversational-pdf-chatbot-u8tsi4iv9sqm7ubdm7mopv.streamlit.app/
+
+---
+
 # 🚀 Features
 
 - 📂 Upload one or multiple PDF documents
@@ -19,7 +27,7 @@ This project uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant 
 - 🗂️ Vector storage using ChromaDB
 - 🔎 Similarity-based document retrieval
 - 💻 Modern Streamlit user interface
-- 📄 Source document reference
+- 📄 Source document references
 - 🧠 History-aware question answering
 
 ---
@@ -99,6 +107,10 @@ The application follows a complete **RAG pipeline**:
 - PyPDFLoader
 - Recursive Character Text Splitter
 
+## Deployment
+
+- Streamlit Community Cloud
+
 ---
 
 # 📂 Project Structure
@@ -106,19 +118,19 @@ The application follows a complete **RAG pipeline**:
 ```
 RAG-Based-Conversational-PDF-Chatbot
 │
-├── app.py                  # Main Streamlit application
+├── app.py                       # Main Streamlit application
 │
-├── requirements.txt        # Project dependencies
+├── requirements.txt             # Python dependencies
 │
-├── README.md               # Project documentation
+├── README.md                    # Project documentation
 │
-├── .gitignore              # Ignored files
+├── .gitignore                   # Ignored files
 │
 └── assets
     │
-    ├── Home.png            # Application screenshot
+    ├── Home.png                 # Application screenshot
     │
-    └── Response.png        # Chat response screenshot
+    └── Response.png             # Chat response screenshot
 ```
 
 ---
@@ -128,7 +140,7 @@ RAG-Based-Conversational-PDF-Chatbot
 ## 1. Clone Repository
 
 ```bash
-git clone https://github.com/ABHAYOJHA01/RAG-Based-Conversational-PDF-Chatbot.git
+git clone https://github.com/shubh-888/RAG-Based-Conversational-PDF-Chatbot.git
 ```
 
 Navigate into the project:
@@ -235,7 +247,11 @@ Users upload one or multiple PDF files through the Streamlit interface.
 
 ## Step 2: PDF Processing
 
-The uploaded documents are loaded using PyPDFLoader.
+The uploaded documents are loaded using:
+
+```
+PyPDFLoader
+```
 
 The extracted text is processed for further steps.
 
@@ -249,7 +265,7 @@ Large documents are divided into smaller chunks using:
 RecursiveCharacterTextSplitter
 ```
 
-This improves retrieval accuracy.
+This improves retrieval accuracy and helps the LLM process relevant information efficiently.
 
 ---
 
@@ -281,7 +297,7 @@ which works as a vector database.
 
 When a user asks a question:
 
-1. Query is converted into embeddings.
+1. The query is converted into embeddings.
 2. Similar document chunks are retrieved.
 3. Relevant context is provided to the LLM.
 
@@ -323,26 +339,26 @@ Uses previous context
 
 # 🎯 Why RAG?
 
-Traditional LLMs may:
+Traditional LLM applications may:
 
 - Generate incorrect information
 - Lack access to private documents
-- Hallucinate answers
+- Produce hallucinated answers
 
 
 RAG improves reliability by:
 
 - Retrieving relevant information from documents
-- Providing context to the LLM
+- Providing document context to the LLM
 - Reducing hallucination
-- Giving document-specific answers
+- Generating document-specific answers
 
 ---
 
 # 💡 Future Improvements
 
 - 🔐 User authentication system
-- ☁️ Cloud deployment
+- ☁️ AWS deployment
 - 📄 Automatic PDF summarization
 - 🎤 Voice-based interaction
 - 📥 Export chat history
@@ -359,12 +375,12 @@ RAG improves reliability by:
 
 GitHub:
 
-https://github.com/shubh-88
+https://github.com/shubh-888
 
 
 LinkedIn:
 
-Add your LinkedIn profile here
+https://www.linkedin.com/in/shubham-maddhesiya-bb0031314/
 
 ---
 
