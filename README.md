@@ -1,81 +1,81 @@
-# 📄 RAG-Based Conversational PDF Chatbot
+# 📄 RAG-Based Conversational PDF Chat Assistant
 
-An AI-powered document question-answering application that allows users to upload PDF documents and interact with them using natural language.
+<p align="center">
 
-This project uses **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from uploaded documents and generate accurate, context-aware answers using Large Language Models.
+![Python](https://img.shields.io/badge/Python-3.11-blue?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red?style=for-the-badge)
+![LangChain](https://img.shields.io/badge/LangChain-RAG-green?style=for-the-badge)
+![ChromaDB](https://img.shields.io/badge/VectorDB-Chroma-orange?style=for-the-badge)
+![Groq](https://img.shields.io/badge/Groq-Llama%203.1-purple?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
----
-
-# 🌐 Live Demo
-
-Try the deployed application:
-
-https://rag-based-conversational-pdf-chatbot-u8tsi4iv9sqm7ubdm7mopv.streamlit.app/
-
----
-
-# 🚀 Features
-
-- 📂 Upload one or multiple PDF documents
-- 💬 Conversational AI with chat history
-- 🔍 Retrieval-Augmented Generation (RAG)
-- 🧠 Semantic search using vector embeddings
-- ✂️ Automatic document chunking
-- 📚 Context-aware answers from uploaded PDFs
-- ⚡ Fast response generation using Groq LLM
-- 🤖 Hugging Face sentence embeddings
-- 🗂️ Vector storage using ChromaDB
-- 🔎 Similarity-based document retrieval
-- 💻 Modern Streamlit user interface
-- 📄 Source document references
-- 🧠 History-aware question answering
+</p>
 
 ---
 
-# 🏗️ Project Architecture
+# 🚀 Overview
 
-The application follows a complete **RAG pipeline**:
+An AI-powered **Conversational PDF Chatbot** built using **Retrieval-Augmented Generation (RAG)**.
+
+Users can upload one or multiple PDF documents and ask questions in natural language. The chatbot retrieves the most relevant information from the uploaded documents using semantic search and generates accurate answers with **Groq's Llama 3.1** model.
+
+---
+
+# 🌟 Features
+
+- 📂 Upload multiple PDF files
+- 💬 Conversational AI
+- 🧠 Retrieval-Augmented Generation (RAG)
+- 🔍 Semantic Search
+- 📚 ChromaDB Vector Database
+- 🤖 Hugging Face Embeddings
+- ⚡ Groq Llama 3.1
+- 📄 Source References
+- 🔄 Conversation Memory
+- 🎨 Modern Streamlit UI
+- 📑 Automatic Text Chunking
+- 📖 Multi-document Question Answering
+
+---
+
+# 🏗️ Architecture
 
 ```
-                 User
-                  |
-                  |
-          Upload PDF Documents
-                  |
-                  ↓
-          PDF Document Loader
-                  |
-                  ↓
-           Text Extraction
-                  |
-                  ↓
-        Text Chunking / Splitting
-                  |
-                  ↓
-       Hugging Face Embedding Model
-                  |
-                  ↓
-             ChromaDB
-        (Vector Database Storage)
-                  |
-                  ↓
-              Retriever
-                  |
-                  ↓
-      History Aware Retriever
-                  |
-                  ↓
-          Groq LLM (Llama 3.1)
-                  |
-                  ↓
-          Contextual AI Response
+                User
+                  │
+                  ▼
+          Upload PDF Files
+                  │
+                  ▼
+          PyPDF Document Loader
+                  │
+                  ▼
+         Text Chunking (LangChain)
+                  │
+                  ▼
+      Hugging Face Embeddings
+                  │
+                  ▼
+          Chroma Vector Database
+                  │
+                  ▼
+         Similarity Search
+                  │
+                  ▼
+    History Aware Retriever
+                  │
+                  ▼
+      Groq Llama 3.1 LLM
+                  │
+                  ▼
+        AI Generated Answer
 ```
 
 ---
 
-# 🛠️ Tech Stack
+# 🛠 Tech Stack
 
-## Programming Language
+## Language
 
 - Python
 
@@ -83,14 +83,14 @@ The application follows a complete **RAG pipeline**:
 
 - Streamlit
 
-## AI / LLM
-
-- Groq API
-- Llama 3.1 Model
-
-## Frameworks
+## AI Framework
 
 - LangChain
+
+## LLM
+
+- Groq API
+- Llama 3.1
 
 ## Embeddings
 
@@ -101,11 +101,9 @@ The application follows a complete **RAG pipeline**:
 
 - ChromaDB
 
-## Document Processing
+## Document Loader
 
-- PyPDF
 - PyPDFLoader
-- Recursive Character Text Splitter
 
 ## Deployment
 
@@ -116,60 +114,55 @@ The application follows a complete **RAG pipeline**:
 # 📂 Project Structure
 
 ```
-RAG-Based-Conversational-PDF-Chatbot
+RAG-Based-Conversational-PDF-Chat
 │
-├── app.py                       # Main Streamlit application
-│
-├── requirements.txt             # Python dependencies
-│
-├── README.md                    # Project documentation
-│
-├── .gitignore                   # Ignored files
+├── app.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+├── .streamlit
+│     └── secrets.toml
 │
 └── assets
-    │
-    ├── Home.png                 # Application screenshot
-    │
-    └── Response.png             # Chat response screenshot
+      ├── Home.png
+      └── Response.png
 ```
 
 ---
 
-# ⚙️ Installation and Setup
+# ⚙️ Installation
 
-## 1. Clone Repository
+## Clone Repository
 
 ```bash
-git clone https://github.com/shubh-888/RAG-Based-Conversational-PDF-Chatbot.git
+git clone https://github.com/ABHAYOJHA01/RAG-Based-Conversational-PDF-Chat.git
 ```
 
-Navigate into the project:
+Move into the project
 
 ```bash
-cd RAG-Based-Conversational-PDF-Chatbot
+cd RAG-Based-Conversational-PDF-Chat
 ```
 
 ---
 
-## 2. Create Virtual Environment
+## Create Virtual Environment
 
 ### Windows
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-Activate environment:
+Activate
 
 ```bash
-.venv\Scripts\activate
+venv\Scripts\activate
 ```
 
 ---
 
-## 3. Install Dependencies
-
-Install required Python packages:
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -177,15 +170,15 @@ pip install -r requirements.txt
 
 ---
 
-# 🔑 API Configuration
+# 🔑 Configure API Keys
 
-Create a secrets file:
+Create
 
 ```
 .streamlit/secrets.toml
 ```
 
-Add your API keys:
+Add
 
 ```toml
 HF_TOKEN="YOUR_HUGGINGFACE_TOKEN"
@@ -193,22 +186,15 @@ HF_TOKEN="YOUR_HUGGINGFACE_TOKEN"
 GROQ_API_KEY="YOUR_GROQ_API_KEY"
 ```
 
-### Required APIs
-
-- Hugging Face Token
-- Groq API Key
-
 ---
 
-# ▶️ Run Application
-
-Start Streamlit application:
+# ▶️ Run
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser:
+Open
 
 ```
 http://localhost:8501
@@ -216,174 +202,124 @@ http://localhost:8501
 
 ---
 
-# 📸 Application Preview
+# 📸 Screenshots
 
-
-## 🏠 Home Page
-
-<p align="center">
-<img src="assets/Home.png" width="900">
-</p>
-
-
----
-
-## 💬 AI Response
-
-<p align="center">
-<img src="assets/Response.png" width="900">
-</p>
-
-
----
-
-# 🔄 How It Works
-
-## Step 1: Upload Documents
-
-Users upload one or multiple PDF files through the Streamlit interface.
-
----
-
-## Step 2: PDF Processing
-
-The uploaded documents are loaded using:
+## Home Page
 
 ```
-PyPDFLoader
+assets/Home.png
 ```
 
-The extracted text is processed for further steps.
-
----
-
-## Step 3: Text Chunking
-
-Large documents are divided into smaller chunks using:
+## AI Response
 
 ```
-RecursiveCharacterTextSplitter
-```
-
-This improves retrieval accuracy and helps the LLM process relevant information efficiently.
-
----
-
-## Step 4: Generate Embeddings
-
-Each document chunk is converted into numerical vectors using:
-
-```
-Hugging Face Embeddings
-```
-
-These vectors represent the semantic meaning of the text.
-
----
-
-## Step 5: Store Embeddings
-
-The generated embeddings are stored inside:
-
-```
-ChromaDB
-```
-
-which works as a vector database.
-
----
-
-## Step 6: Retrieve Relevant Context
-
-When a user asks a question:
-
-1. The query is converted into embeddings.
-2. Similar document chunks are retrieved.
-3. Relevant context is provided to the LLM.
-
----
-
-## Step 7: Generate Answer
-
-The Groq LLM:
-
-```
-Llama 3.1
-```
-
-generates the final response using retrieved PDF context.
-
----
-
-## Step 8: Maintain Conversation
-
-Chat history is stored using LangChain memory, allowing follow-up questions.
-
-Example:
-
-```
-User:
-Explain the first chapter
-
-AI:
-Provides explanation
-
-User:
-Explain it with examples
-
-AI:
-Uses previous context
+assets/Response.png
 ```
 
 ---
 
-# 🎯 Why RAG?
+# 🔄 Workflow
 
-Traditional LLM applications may:
+### 1️⃣ Upload PDFs
 
-- Generate incorrect information
-- Lack access to private documents
-- Produce hallucinated answers
+↓
 
+### 2️⃣ Extract Text
 
-RAG improves reliability by:
+↓
 
-- Retrieving relevant information from documents
-- Providing document context to the LLM
-- Reducing hallucination
-- Generating document-specific answers
+### 3️⃣ Split into Chunks
+
+↓
+
+### 4️⃣ Generate Embeddings
+
+↓
+
+### 5️⃣ Store in ChromaDB
+
+↓
+
+### 6️⃣ Retrieve Relevant Context
+
+↓
+
+### 7️⃣ Generate AI Response
+
+↓
+
+### 8️⃣ Maintain Conversation History
 
 ---
 
-# 💡 Future Improvements
+# 💡 Why RAG?
 
-- 🔐 User authentication system
-- ☁️ AWS deployment
-- 📄 Automatic PDF summarization
-- 🎤 Voice-based interaction
-- 📥 Export chat history
-- 🌙 Advanced dark mode
-- 🔎 Better source citation
-- 🗃️ Support for multiple vector databases
-- 📊 Analytics dashboard
+Traditional LLMs may hallucinate or lack access to private documents.
+
+This project improves accuracy by:
+
+- Retrieving relevant document chunks
+- Providing context to the LLM
+- Reducing hallucinations
+- Answering only from uploaded PDFs
+
+---
+
+# 🚀 Skills Demonstrated
+
+- Retrieval-Augmented Generation (RAG)
+- LangChain
+- Prompt Engineering
+- Semantic Search
+- ChromaDB
+- Hugging Face Embeddings
+- Groq API Integration
+- Streamlit Development
+- Conversational AI
+- Vector Databases
+- Large Language Models (LLMs)
+
+---
+
+# 🔮 Future Improvements
+
+- 🔐 Authentication
+- 📄 PDF Summarization
+- 🎤 Voice Chat
+- 🌙 Dark Mode
+- 📥 Export Chat
+- 📊 Analytics Dashboard
+- ☁️ AWS Deployment
+- 🔍 Hybrid Search (BM25 + Vector Search)
+- 📑 OCR Support for Scanned PDFs
+
+---
+
+# 📈 Resume Highlights
+
+- Built an AI-powered Conversational PDF Assistant using Retrieval-Augmented Generation (RAG).
+- Integrated LangChain, ChromaDB, Hugging Face Embeddings, and Groq Llama 3.1.
+- Enabled semantic document retrieval and context-aware conversations.
+- Developed a responsive Streamlit interface supporting multiple PDF uploads.
 
 ---
 
 # 👨‍💻 Author
 
-## Shubham Maddhesiya
+## Abhay Ojha
 
-GitHub:
+**B.Tech – Information Technology**
 
-https://github.com/shubh-888
+GL Bajaj Institute of Technology and Management
+
+### GitHub
+
+https://github.com/ABHAYOJHA01
 
 
-LinkedIn:
-
-https://www.linkedin.com/in/shubham-maddhesiya-bb0031314/
-
----
 
 # ⭐ Support
 
-If you found this project useful, consider giving this repository a ⭐ on GitHub.
+If you found this project useful, please give it a ⭐ on GitHub!
+
+Happy Coding! 🚀
