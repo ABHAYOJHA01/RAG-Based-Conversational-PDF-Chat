@@ -323,7 +323,72 @@ border-radius:20px;
 
 }
 
+/* ==========================================
+   FIX TEXT COLOR
+========================================== */
 
+html,
+body,
+.stApp,
+.stMarkdown,
+.stText,
+.stCaption,
+p,
+span,
+label,
+li,
+ul,
+ol,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: #1F2937 !important;
+}
+
+/* Chat message */
+[data-testid="stChatMessage"] {
+    background: #FFFFFF !important;
+    color: #1F2937 !important;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #E5E7EB;
+}
+
+[data-testid="stChatMessage"] * {
+    color: #1F2937 !important;
+}
+
+/* Chat input */
+[data-testid="stChatInput"] textarea {
+    color: #1F2937 !important;
+    background: white !important;
+}
+
+/* Source cards */
+[data-testid="stVerticalBlock"] {
+    color: #1F2937 !important;
+}
+
+/* Info / Warning / Success */
+[data-testid="stAlert"] {
+    color: #1F2937 !important;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] * {
+    color: #1F2937 !important;
+}
+
+/* Keep hero text white */
+.hero,
+.hero h1,
+.hero p {
+    color: white !important;
+}
 </style>
 
 """,
@@ -506,114 +571,64 @@ with c4:
 st.write("")
 
 
-
-
 # =====================================================
 # SIDEBAR
 # =====================================================
 
-
 with st.sidebar:
 
-
     st.markdown("""
-
-    <h2>
-    📄 PDF AI
-    </h2>
+    <h2>📄 PDF AI</h2>
 
     <p style="color:#64748B">
     Intelligent Document Assistant
     </p>
-
-    """,
-    unsafe_allow_html=True)
-
-
+    """, unsafe_allow_html=True)
 
     st.divider()
-
-
 
     st.markdown("### 🆔 Workspace")
 
-
-
     session_id = st.text_input(
-
         "Session Name",
-
         value="default_session"
-
     )
 
-
-
     st.divider()
-
-
-
-    st.markdown("### 📂 Upload Documents")
-
-
-
-    uploaded_files = st.file_uploader(
-
-        "Upload PDF",
-
-        type=["pdf"],
-
-        accept_multiple_files=True
-
-    )
-
-
-
-    if uploaded_files:
-
-
-        st.success(
-            f"{len(uploaded_files)} PDF uploaded"
-        )
-
-
-        for pdf in uploaded_files:
-
-            st.write(
-                "📄",
-                pdf.name
-            )
-
-
-    else:
-
-
-        st.info(
-            "Upload PDF to start chatting"
-        )
-
-
-
-    st.divider()
-
-
 
     st.markdown("### ⚙ Settings")
 
-
-
     show_sources = st.toggle(
-
         "Show Sources",
-
         value=True
-
     )
 
+    st.caption("LangChain • Chroma • HuggingFace • Groq")
+    # =====================================================
+# PDF UPLOAD (MAIN PAGE)
+# =====================================================
 
-    st.caption(
-        "LangChain • Chroma • HuggingFace • Groq"
-    )
+st.markdown("## 📂 Upload PDF Documents")
+
+uploaded_files = st.file_uploader(
+    "Drag & Drop PDF files here",
+    type=["pdf"],
+    accept_multiple_files=True,
+    help="Upload one or more PDF documents."
+)
+
+if uploaded_files:
+
+    st.success(f"✅ {len(uploaded_files)} PDF(s) uploaded successfully!")
+
+    cols = st.columns(2)
+
+    for i, pdf in enumerate(uploaded_files):
+        with cols[i % 2]:
+            st.info(f"📄 {pdf.name}")
+
+else:
+    st.warning("👆 Please upload one or more PDF files.")
     # =====================================================
 # PDF PROCESSING + RAG PIPELINE
 # =====================================================
